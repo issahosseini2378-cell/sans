@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANS — Vêtements sans marque</title>
+<meta name="description" content="T-shirts, sweats et pantalons unis, ajustés, de bonne qualité. Aucun logo, aucune marque. Juste le vêtement.">
+<style>
+  :root { --noir: #111; --gris: #6b6b6b; --fond: #f4f4f2; --ligne: #ddd; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--noir); background: var(--fond); line-height: 1.5; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 6vw; border-bottom: 1px solid var(--ligne); position: sticky; top: 0; background: var(--fond); z-index: 2; }
+  .logo { font-weight: 800; letter-spacing: .35em; font-size: 18px; }
+  header a { color: var(--noir); text-decoration: none; font-size: 14px; }
+  .hero { padding: 12vh 6vw 9vh; max-width: 980px; }
+  .hero h1 { font-size: clamp(38px, 7vw, 84px); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
+  .hero p { margin-top: 22px; font-size: 19px; color: var(--gris); max-width: 560px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; padding: 0 6vw 10vh; }
+  .carte { background: #fff; border: 1px solid var(--ligne); display: flex; flex-direction: column; }
+  .carte img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #e9e9e6; display: block; }
+  .infos { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .infos h2 { font-size: 19px; font-weight: 700; }
+  .infos p { font-size: 14px; color: var(--gris); }
+  .prix { font-size: 22px; font-weight: 800; }
+  .choix { display: flex; gap: 6px; flex-wrap: wrap; }
+  .choix button { border: 1px solid var(--noir); background: #fff; padding: 7px 12px; font-size: 13px; cursor: pointer; min-width: 42px; }
+  .choix button.actif { background: var(--noir); color: #fff; }
+  .acheter { margin-top: auto; display: block; text-align: center; background: var(--noir); color: #fff; padding: 14px; text-decoration: none; font-weight: 700; letter-spacing: .05em; border: 0; cursor: pointer; font-size: 15px; }
+  .acheter[aria-disabled="true"] { background: #999; cursor: default; }
+  .promesse { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding: 8vh 6vw; border-top: 1px solid var(--ligne); }
+  .promesse h3 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+  .promesse p { color: var(--gris); font-size: 15px; }
+  footer { padding: 30px 6vw; border-top: 1px solid var(--ligne); font-size: 13px; color: var(--gris); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+<header><span class="logo">SANS</span><a href="#collection">Collection</a></header>
+
+<section class="hero">
+  <h1>Pas de logo.<br>Pas de marque.<br>Juste le vêtement.</h1>
+  <p>Des basiques unis, ajustés, de bonne qualité. Tu paies le tissu et la coupe, pas un nom écrit sur ta poitrine.</p>
+</section>
+
+<section class="grille" id="collection"></section>
+
+<section class="promesse">
+  <div><h3>Aucune marque</h3><p>Rien d'imprimé, rien de brodé, aucune étiquette visible.</p></div>
+  <div><h3>Coupe ajustée</h3><p>Près du corps sans serrer. Guide des tailles sur chaque article.</p></div>
+  <div><h3>Livraison incluse</h3><p>Le prix affiché est le prix payé, livraison comprise.</p></div>
+  <div><h3>Paiement sécurisé</h3><p>Le paiement passe par Payhip (carte, PayPal). Livraison gratuite au Canada et aux États-Unis.</p></div>
+</section>
+
+<footer><span>SANS — vêtements sans marque</span><span>Questions : réponds au courriel de confirmation de ta commande.</span></footer>
+
+<script>
+// Un seul endroit à modifier : les articles, leurs prix et leur lien de paiement (vide = « Bientôt disponible »).
+const ARTICLES = [
+  { id: "tshirt", nom: "T-shirt épais", prix: 22, image: "visuel_tshirt.jpg", url: "https://payhip.com/b/TxCWI",
+    texte: "Coton épais 230 g, coupe carrée, uni, sans aucun logo. Livraison incluse. Pack de 3 : 55 $.",
+    couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
+  { id: "ajuste", nom: "T-shirt ajusté", prix: 19, image: "visuel_1.jpg", url: "",
+    texte: "Coupe près du corps, coton doux, sans aucun marquage. Pack de 3 : 45 $.",
+    couleurs: ["Noir", "Blanc", "Gris"], tailles: ["S", "M", "L", "XL"] },
+  { id: "sweat", nom: "Sweat à capuche", prix: 39, image: "visuel_2.jpg", url: "",
+    texte: "Molleton coton, poignets et bas côtelés, capuche doublée. Aucun logo.",
+    couleurs: ["Noir", "Gris chiné"], tailles: ["S", "M", "L", "XL"] },
+  { id: "pantalon", nom: "Pantalon droit", prix: 35, image: "visuel_3.jpg", url: "",
+    texte: "Coupe fuselée, taille élastique cachée, tissu un peu extensible. Sans aucune marque.",
+    couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L", "XL"] },
+];
+
+const grille = document.getElementById("collection");
+for (const a of ARTICLES) {
+  const choix = { couleur: a.couleurs[0], taille: a.tailles[1] };
+  const carte = document.createElement("article");
+  carte.className = "carte";
+  carte.innerHTML = `
+    <img src="${a.image}" alt="${a.nom}">
+    <div class="infos">
+      <h2>${a.nom}</h2>
+      <p>${a.texte}</p>
+      <span class="prix">${a.prix} $</span>
+      <div class="choix" data-k="couleur">${a.couleurs.map(c => `<button>${c}</button>`).join("")}</div>
+      <div class="choix" data-k="taille">${a.tailles.map(t => `<button>${t}</button>`).join("")}</div>
+      <a class="acheter">Acheter</a>
+    </div>`;
+  const bouton = carte.querySelector(".acheter");
+  const maj = () => {
+    carte.querySelectorAll(".choix").forEach(g => g.querySelectorAll("button").forEach(b =>
+      b.classList.toggle("actif", b.textContent === choix[g.dataset.k])));
+    if (a.url) {
+      bouton.href = a.url;
+      bouton.textContent = `Acheter — ${choix.couleur}, ${choix.taille}`;
+    } else {
+      bouton.removeAttribute("href");
+      bouton.setAttribute("aria-disabled", "true");
+      bouton.textContent = "Bientôt disponible";
+    }
+  };
+  carte.querySelectorAll(".choix").forEach(g => g.addEventListener("click", e => {
+    if (e.target.tagName === "BUTTON") { choix[g.dataset.k] = e.target.textContent; maj(); }
+  }));
+  maj();
+  grille.appendChild(carte);
+}
+</script>
+</body>
+</html>
