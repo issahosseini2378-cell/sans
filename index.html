@@ -34,75 +34,110 @@
 </style>
 </head>
 <body>
-<header><span class="logo">SANS Basiques</span><a href="#collection">Collection</a></header>
+<header><span class="logo">SANS Basiques</span><span><a href="#collection" data-t="nav">Collection</a> &nbsp; <a href="#" id="langue">EN</a></span></header>
 
 <section class="hero">
-  <h1>Pas de logo.<br>Pas de marque.<br>Juste le vêtement.</h1>
-  <p>Des basiques unis, ajustés, de bonne qualité. Tu paies le tissu et la coupe, pas un nom écrit sur ta poitrine.</p>
+  <h1 data-t="h1">Pas de logo.<br>Pas de marque.<br>Juste le vêtement.</h1>
+  <p data-t="sous">Des basiques unis, ajustés, de bonne qualité. Tu paies le tissu et la coupe, pas un nom écrit sur ta poitrine.</p>
 </section>
 
 <section class="grille" id="collection"></section>
 
 <section class="promesse">
-  <div><h3>Aucune marque</h3><p>Rien d'imprimé, rien de brodé, aucune étiquette visible.</p></div>
-  <div><h3>Coupe ajustée</h3><p>Près du corps sans serrer. Guide des tailles sur chaque article.</p></div>
-  <div><h3>Livraison incluse</h3><p>Le prix affiché est le prix payé, livraison comprise.</p></div>
-  <div><h3>Paiement sécurisé</h3><p>Le paiement passe par Payhip (carte, PayPal). Livraison gratuite au Canada et aux États-Unis.</p></div>
+  <div><h3 data-t="p1t">Aucune marque</h3><p data-t="p1">Rien d'imprimé, rien de brodé, aucune étiquette visible.</p></div>
+  <div><h3 data-t="p2t">Coupe ajustée</h3><p data-t="p2">Près du corps sans serrer. Guide des tailles sur chaque article.</p></div>
+  <div><h3 data-t="p3t">Livraison gratuite</h3><p data-t="p3">Gratuite aux États-Unis sur tout. Au Canada : gratuite sur le t-shirt épais, 10 $ sur le t-shirt ajusté.</p></div>
+  <div><h3 data-t="p4t">Paiement sécurisé</h3><p data-t="p4">Le paiement passe par Payhip (carte, PayPal).</p></div>
 </section>
 
-<footer><span>SANS — vêtements sans marque</span><span>Questions : réponds au courriel de confirmation de ta commande.</span></footer>
+<footer><span data-t="f1">SANS Basiques — vêtements sans marque</span><span data-t="f2">Questions : réponds au courriel de confirmation de ta commande.</span></footer>
 
 <script>
+// Langue : français par défaut, anglais si le navigateur n'est pas en français (bouton FR/EN pour changer).
+const T = {
+  en: { nav: "Shop", h1: "No logo.<br>No brand.<br>Just the clothes.",
+    sous: "Plain, well-fitted, quality basics. You pay for the fabric and the cut, not a name on your chest.",
+    p1t: "No branding", p1: "Nothing printed, nothing embroidered, no visible label.",
+    p2t: "Fitted cut", p2: "Close to the body without being tight. Size guide on every item.",
+    p3t: "Free shipping", p3: "Free to the US on everything. Canada: free on the heavyweight tee, $10 on the fitted tee.",
+    p4t: "Secure checkout", p4: "Payments go through Payhip (card, PayPal).",
+    f1: "SANS Basiques — unbranded clothing", f2: "Questions: reply to your order confirmation email." },
+};
+const FR = {};
+document.querySelectorAll("[data-t]").forEach(e => FR[e.dataset.t] = e.innerHTML);
+T.fr = FR;
+const COULEURS_EN = { "Noir": "Black", "Blanc": "White", "Gris foncé": "Dark grey", "Gris clair": "Light grey", "Marine": "Navy", "Kaki": "Khaki", "Gris chiné": "Heather grey", "Gris": "Grey" };
+
 // Un seul endroit à modifier : les articles, leurs prix et leur lien de paiement (vide = « Bientôt disponible »).
 const ARTICLES = [
-  { id: "tshirt", nom: "T-shirt épais", prix: 22, image: "visuel_tshirt.jpg", url: "https://payhip.com/b/TxCWI",
-    texte: "Coton épais 230 g, coupe carrée, uni, sans aucun logo. Livraison incluse. Pack de 3 : 55 $.",
+  { id: "tshirt", nom: "T-shirt épais", nom_en: "Heavyweight tee", prix: 22, image: "visuel_tshirt.jpg", url: "https://payhip.com/b/TxCWI",
+    texte: "Coton épais 230 g, coupe carrée, uni, sans aucun logo. Livraison gratuite. Pack de 3 : 55 $.",
+    texte_en: "Heavy 230 g cotton, boxy fit, plain, no logo at all. Free shipping. 3-pack: $55.",
     couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
-  { id: "ajuste", nom: "T-shirt ajusté", prix: 19, image: "visuel_ajuste.jpg", url: "https://payhip.com/b/CMe6r",
+  { id: "ajuste", nom: "T-shirt ajusté", nom_en: "Fitted tee", prix: 19, image: "visuel_ajuste.jpg", url: "https://payhip.com/b/CMe6r",
     texte: "Coupe ajustée, coton doux filé, sans aucun logo. Pack de 3 : 49 $. Livraison gratuite aux É.-U.",
+    texte_en: "Fitted cut, soft ring-spun cotton, no logo at all. 3-pack: $49. Free US shipping.",
     couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
-  { id: "sweat", nom: "Sweat à capuche", prix: 39, image: "visuel_2.jpg", url: "",
+  { id: "sweat", nom: "Sweat à capuche", nom_en: "Hoodie", prix: 39, image: "visuel_2.jpg", url: "",
     texte: "Molleton coton, poignets et bas côtelés, capuche doublée. Aucun logo.",
+    texte_en: "Cotton fleece, ribbed cuffs and hem, lined hood. No logo.",
     couleurs: ["Noir", "Gris chiné"], tailles: ["S", "M", "L", "XL"] },
-  { id: "pantalon", nom: "Pantalon droit", prix: 35, image: "visuel_3.jpg", url: "",
+  { id: "pantalon", nom: "Pantalon droit", nom_en: "Straight pants", prix: 35, image: "visuel_3.jpg", url: "",
     texte: "Coupe fuselée, taille élastique cachée, tissu un peu extensible. Sans aucune marque.",
+    texte_en: "Tapered fit, hidden elastic waist, slightly stretchy fabric. No branding.",
     couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L", "XL"] },
 ];
 
+let langue = localStorage.getItem("langue") || ((navigator.language || "fr").startsWith("fr") ? "fr" : "en");
 const grille = document.getElementById("collection");
-for (const a of ARTICLES) {
-  const choix = { couleur: a.couleurs[0], taille: a.tailles[1] };
-  const carte = document.createElement("article");
-  carte.className = "carte";
-  carte.innerHTML = `
-    <img src="${a.image}" alt="${a.nom}">
-    <div class="infos">
-      <h2>${a.nom}</h2>
-      <p>${a.texte}</p>
-      <span class="prix">${a.prix} $</span>
-      <div class="choix" data-k="couleur">${a.couleurs.map(c => `<button>${c}</button>`).join("")}</div>
-      <div class="choix" data-k="taille">${a.tailles.map(t => `<button>${t}</button>`).join("")}</div>
-      <a class="acheter">Acheter</a>
-    </div>`;
-  const bouton = carte.querySelector(".acheter");
-  const maj = () => {
-    carte.querySelectorAll(".choix").forEach(g => g.querySelectorAll("button").forEach(b =>
-      b.classList.toggle("actif", b.textContent === choix[g.dataset.k])));
-    if (a.url) {
-      bouton.href = a.url;
-      bouton.textContent = `Acheter — ${choix.couleur}, ${choix.taille}`;
-    } else {
-      bouton.removeAttribute("href");
-      bouton.setAttribute("aria-disabled", "true");
-      bouton.textContent = "Bientôt disponible";
-    }
-  };
-  carte.querySelectorAll(".choix").forEach(g => g.addEventListener("click", e => {
-    if (e.target.tagName === "BUTTON") { choix[g.dataset.k] = e.target.textContent; maj(); }
-  }));
-  maj();
-  grille.appendChild(carte);
+
+function afficher() {
+  const en = langue === "en";
+  document.documentElement.lang = langue;
+  document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[langue][e.dataset.t]);
+  document.getElementById("langue").textContent = en ? "FR" : "EN";
+  document.title = en ? "SANS Basiques — Unbranded clothing" : "SANS Basiques — Vêtements sans marque";
+  grille.innerHTML = "";
+  for (const a of ARTICLES) {
+    const nom = en ? a.nom_en : a.nom;
+    const coul = c => en ? COULEURS_EN[c] || c : c;
+    const choix = { couleur: a.couleurs[0], taille: a.tailles[1] };
+    const carte = document.createElement("article");
+    carte.className = "carte";
+    carte.innerHTML = `
+      <img src="${a.image}" alt="${nom}">
+      <div class="infos">
+        <h2>${nom}</h2>
+        <p>${en ? a.texte_en : a.texte}</p>
+        <span class="prix">${en ? "$" + a.prix : a.prix + " $"}</span>
+        <div class="choix" data-k="couleur">${a.couleurs.map(c => `<button data-v="${c}">${coul(c)}</button>`).join("")}</div>
+        <div class="choix" data-k="taille">${a.tailles.map(t => `<button data-v="${t}">${t}</button>`).join("")}</div>
+        <a class="acheter"></a>
+      </div>`;
+    const bouton = carte.querySelector(".acheter");
+    const maj = () => {
+      carte.querySelectorAll(".choix").forEach(g => g.querySelectorAll("button").forEach(b =>
+        b.classList.toggle("actif", b.dataset.v === choix[g.dataset.k])));
+      if (a.url) {
+        bouton.href = a.url;
+        bouton.textContent = `${en ? "Buy" : "Acheter"} — ${coul(choix.couleur)}, ${choix.taille}`;
+      } else {
+        bouton.removeAttribute("href");
+        bouton.setAttribute("aria-disabled", "true");
+        bouton.textContent = en ? "Coming soon" : "Bientôt disponible";
+      }
+    };
+    carte.querySelectorAll(".choix").forEach(g => g.addEventListener("click", e => {
+      if (e.target.tagName === "BUTTON") { choix[g.dataset.k] = e.target.dataset.v; maj(); }
+    }));
+    maj();
+    grille.appendChild(carte);
+  }
 }
+document.getElementById("langue").addEventListener("click", e => {
+  e.preventDefault(); langue = langue === "en" ? "fr" : "en"; localStorage.setItem("langue", langue); afficher();
+});
+afficher();
 </script>
 </body>
 </html>
