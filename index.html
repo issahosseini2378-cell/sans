@@ -17,7 +17,10 @@
   .hero p { margin-top: 22px; font-size: 19px; color: var(--gris); max-width: 560px; }
   .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; padding: 0 6vw 10vh; }
   .carte { background: #fff; border: 1px solid var(--ligne); display: flex; flex-direction: column; }
-  .carte img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #e9e9e6; display: block; }
+  .carte img.grande { width: 100%; aspect-ratio: 1; object-fit: cover; background: #e9e9e6; display: block; }
+  .vignettes { display: flex; gap: 6px; overflow-x: auto; padding: 8px 20px 0; }
+  .vignettes img { width: 54px; height: 54px; object-fit: cover; border: 1px solid var(--ligne); cursor: pointer; flex: none; background: #e9e9e6; }
+  .vignettes img.actif { border: 2px solid var(--noir); }
   .infos { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
   .infos h2 { font-size: 19px; font-weight: 700; }
   .infos p { font-size: 14px; color: var(--gris); }
@@ -66,6 +69,12 @@ const T = {
 const FR = {};
 document.querySelectorAll("[data-t]").forEach(e => FR[e.dataset.t] = e.innerHTML);
 T.fr = FR;
+const SLUG = c => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ /g, "_");
+// Photos par couleur : toutes les vues de la couleur choisie, puis les vues communes.
+const PHOTOS = {
+  tshirt: c => [`img/ep_${SLUG(c)}.jpg`, "img/ep_tailles.jpg"],
+  ajuste: c => [0, 1, 2, 3, 4, 5, 6, 7].map(k => `img/aj_${SLUG(c)}_${k}.jpg`).concat("img/aj_tailles.jpg"),
+};
 const COULEURS_EN = { "Noir": "Black", "Blanc": "White", "Gris foncé": "Dark grey", "Gris clair": "Light grey", "Marine": "Navy", "Kaki": "Khaki", "Gris chiné": "Heather grey", "Gris": "Grey" };
 
 // Un seul endroit à modifier : les articles, leurs prix et leur lien de paiement (vide = « Bientôt disponible »).
@@ -105,7 +114,8 @@ function afficher() {
     const carte = document.createElement("article");
     carte.className = "carte";
     carte.innerHTML = `
-      <img src="${a.image}" alt="${nom}">
+      <img class="grande" src="${a.image}" alt="${nom}">
+      <div class="vignettes"></div>
       <div class="infos">
         <h2>${nom}</h2>
         <p>${en ? a.texte_en : a.texte}</p>
@@ -115,6 +125,16 @@ function afficher() {
         <a class="acheter"></a>
       </div>`;
     const bouton = carte.querySelector(".acheter");
+    const grande = carte.querySelector(".grande"), vign = carte.querySelector(".vignettes");
+    const photos = () => {
+      if (!PHOTOS[a.id]) { vign.remove(); return; }
+      const ps = PHOTOS[a.id](choix.couleur);
+      grande.src = ps[0];
+      vign.innerHTML = ps.map((u, k) => `<img src="${u}" alt="" loading="lazy" class="${k ? "" : "actif"}">`).join("");
+      vign.querySelectorAll("img").forEach(v => v.onclick = () => {
+        grande.src = v.src; vign.querySelectorAll("img").forEach(x => x.classList.toggle("actif", x === v));
+      });
+    };
     const maj = () => {
       carte.querySelectorAll(".choix").forEach(g => g.querySelectorAll("button").forEach(b =>
         b.classList.toggle("actif", b.dataset.v === choix[g.dataset.k])));
@@ -128,9 +148,9 @@ function afficher() {
       }
     };
     carte.querySelectorAll(".choix").forEach(g => g.addEventListener("click", e => {
-      if (e.target.tagName === "BUTTON") { choix[g.dataset.k] = e.target.dataset.v; maj(); }
+      if (e.target.tagName === "BUTTON") { choix[g.dataset.k] = e.target.dataset.v; maj(); if (g.dataset.k === "couleur") photos(); }
     }));
-    maj();
+    maj(); photos();
     grille.appendChild(carte);
   }
 }
