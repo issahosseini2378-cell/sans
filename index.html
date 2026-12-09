@@ -72,26 +72,26 @@ T.fr = FR;
 const SLUG = c => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ /g, "_");
 // Photos par couleur : toutes les vues de la couleur choisie, puis les vues communes.
 const PHOTOS = {
-  tshirt: c => [`img/ep_${SLUG(c)}.jpg`, "img/ep_tailles.jpg"],
-  sweat: c => [0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => `img/hd_${SLUG(c)}_${k}.jpg`).concat("img/hd_tailles.jpg"),
+  tshirt: c => [`img/ep_${SLUG(c)}_0.jpg`, "img/ep_tailles.jpg"],
+  sweat: c => [0, 1, 2, 3].map(k => `img/hd_${SLUG(c)}_${k}.jpg`).concat("img/hd_tailles.jpg"),
   pantalon: c => ["Noir", "Marine", "Gris", "Beige"].includes(c) ? [`img/pt_${SLUG(c)}_0.jpg`, `img/pt_${SLUG(c)}_1.jpg`, "img/pt_tailles.jpg"] : [`img/pt_${SLUG(c)}_0.jpg`, "img/pt_tailles.jpg"],
-  ajuste: c => [0, 1, 2, 3, 4, 5, 6, 7].map(k => `img/aj_${SLUG(c)}_${k}.jpg`).concat("img/aj_tailles.jpg"),
+  ajuste: c => [0, 1, 2, 3].map(k => `img/aj_${SLUG(c)}_${k}.jpg`).concat("img/aj_tailles.jpg"),
 };
 const COULEURS_EN = { "Noir": "Black", "Blanc": "White", "Gris foncé": "Dark grey", "Gris clair": "Light grey", "Marine": "Navy", "Kaki": "Khaki", "Gris chiné": "Heather grey", "Gris": "Grey", "Beige": "Beige" };
 
 // Un seul endroit à modifier : les articles, leurs prix et leur lien de paiement (vide = « Bientôt disponible »).
 const ARTICLES = [
-  { id: "tshirt", nom: "T-shirt épais", nom_en: "Heavyweight tee", prix: 22, image: "visuel_tshirt.jpg", url: "https://payhip.com/b/TxCWI",
+  { id: "tshirt", nom: "T-shirt épais", nom_en: "Heavyweight tee", prix: 22, image: "img/ep_noir_0.jpg", url: "https://payhip.com/b/TxCWI",
     texte: "Coton épais 230 g, coupe carrée, uni, sans aucun logo. Livraison gratuite. Pack de 3 : 55 $.",
     texte_en: "Heavy 230 g cotton, boxy fit, plain, no logo at all. Free shipping. 3-pack: $55.",
     couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
-  { id: "ajuste", nom: "T-shirt ajusté", nom_en: "Fitted tee", prix: 19, image: "visuel_ajuste.jpg", url: "https://payhip.com/b/CMa6r",
+  { id: "ajuste", nom: "T-shirt ajusté", nom_en: "Fitted tee", prix: 19, image: "img/aj_noir_0.jpg", url: "https://payhip.com/b/CMa6r",
     texte: "Coupe ajustée, coton doux filé, sans aucun logo. Pack de 3 : 49 $. Livraison gratuite aux É.-U.",
     texte_en: "Fitted cut, soft ring-spun cotton, no logo at all. 3-pack: $49. Free US shipping.",
     couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
-  { id: "sweat", nom: "Hoodie", nom_en: "Hoodie", prix: 39, image: "img/hd_noir_0.jpg", url: "https://payhip.com/b/3MbUn",
-    texte: "Molleton épais coton-polyester, capuche doublée, poche kangourou, sans aucun logo. Livraison gratuite aux É.-U.",
-    texte_en: "Heavy cotton-poly fleece, lined hood, kangaroo pocket, no logo at all. Free US shipping.",
+  { id: "sweat", nom: "Hoodie", nom_en: "Hoodie", prix: 45, image: "img/hd_noir_0.jpg", url: "https://payhip.com/b/3MbUn",
+    texte: "Molleton 80 % coton peigné, capuche doublée jersey, œillets en métal, poche kangourou. Aucun logo visible. Livraison gratuite aux É.-U.",
+    texte_en: "80% combed cotton fleece, jersey-lined hood, metal eyelets, kangaroo pocket. No visible logo. Free US shipping.",
     couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
   { id: "pantalon", nom: "Pantalon habillé", nom_en: "Dress pants", prix: 39, image: "img/pt_noir_0.jpg", url: "https://payhip.com/b/5UWQi",
     texte: "Coupe droite à pinces, pli devant, tissu un peu extensible. Va avec un costume comme avec un t-shirt. Sans aucune marque.",
