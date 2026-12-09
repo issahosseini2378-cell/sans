@@ -78,7 +78,7 @@
 
 <section class="faq" id="faq">
   <h2 data-t="faqt">Questions fréquentes</h2>
-  <details><summary data-t="q1">Combien coûte la livraison et combien de temps ça prend ?</summary><p data-t="r1">La livraison est gratuite au Canada et aux États-Unis. Ta commande part en 1 à 3 jours ouvrables et arrive en 7 à 15 jours ouvrables. Tu reçois le numéro de suivi par courriel.</p></details>
+  <details><summary data-t="q1">Combien coûte la livraison et combien de temps ça prend ?</summary><p data-t="r1">La livraison est gratuite au Canada et aux États-Unis. Ta commande part en 1 à 3 jours ouvrables et arrive en 7 à 15 jours ouvrables (le jogging, fabriqué à la commande : 2 à 6 semaines). Tu reçois le numéro de suivi par courriel.</p></details>
   <details><summary data-t="q2">Comment choisir ma taille ?</summary><p data-t="r2">Chaque article a son tableau des tailles (3e photo). Mesure un vêtement que tu aimes bien à plat et compare. Entre deux tailles, prends la plus grande.</p></details>
   <details><summary data-t="q3">Et si mon article arrive abîmé ou ce n'est pas le bon ?</summary><p data-t="r3">Écris-nous dans les 30 jours après la réception avec une photo : on t'en renvoie un neuf ou on te rembourse, sans frais pour toi.</p></details>
   <details><summary data-t="q4">Il y a vraiment aucun logo ?</summary><p data-t="r4">Aucun. Rien d'imprimé, rien de brodé, aucune marque à l'extérieur du vêtement.</p></details>
@@ -100,7 +100,7 @@ const T = {
     p3t: "Free shipping", p3: "Free on everything, to Canada and the US. Tracking number sent by email.",
     p4t: "Secure checkout", p4: "Payments go through Payhip (card, PayPal).",
     faqt: "FAQ",
-    q1: "How much is shipping and how long does it take?", r1: "Shipping is free to Canada and the US. Your order ships within 1 to 3 business days and arrives in 7 to 15 business days. You get the tracking number by email.",
+    q1: "How much is shipping and how long does it take?", r1: "Shipping is free to Canada and the US. Your order ships within 1 to 3 business days and arrives in 7 to 15 business days (sweatpants are made to order: 2 to 6 weeks). You get the tracking number by email.",
     q2: "How do I pick my size?", r2: "Every item has its own size chart (3rd photo). Lay a piece you like flat, measure it and compare. Between two sizes, size up.",
     q3: "What if my item arrives damaged or it's the wrong one?", r3: "Write to us within 30 days of delivery with a photo: we send you a new one or refund you, at no cost to you.",
     q4: "Is there really no logo?", r4: "None. Nothing printed, nothing embroidered, no brand anywhere on the outside.",
@@ -126,16 +126,16 @@ const ARTICLES = [
     texte: "85 % coton, molleton épais, coupe ample à épaules tombantes, poche kangourou. Aucun logo.",
     texte_en: "85% cotton, heavy fleece, relaxed drop-shoulder fit, kangaroo pocket. No logo.",
     couleurs: ["Noir", "Blanc", "Gris"], tailles: ["S", "M", "L", "XL"] },
-  { id: "jogging", pre: "jg", nom: "Jogging", nom_en: "Sweatpants", prix: 45, url: "https://payhip.com/b/Bfbw9",
-    texte: "Coton gaufré, jambe droite, taille élastique avec cordon, deux poches. Va avec le hoodie. Aucun logo.",
-    texte_en: "Waffle-knit cotton, straight leg, elastic drawstring waist, two pockets. Matches the hoodie. No logo.",
-    couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L", "XL", "XXL"] },
-  { id: "pantalon", pre: "pt", nom: "Pantalon droit", nom_en: "Straight trousers", prix: 49, url: "https://payhip.com/b/5UWQi",
-    texte: "Tissu fluide et lourd, jambe droite ample qui tombe sur la chaussure, passants de ceinture. Sans aucune marque.",
-    texte_en: "Heavy, fluid fabric, wide straight leg that stacks on the shoe, belt loops. No branding.",
-    couleurs: ["Noir"], tailles: ["S", "M", "L", "XL"] },
+  { id: "jogging", pre: "jg", nom: "Jogging", nom_en: "Sweatpants", prix: 55, url: "https://payhip.com/b/Bfbw9",
+    texte: "Molleton 280 g (80 % coton), jambe droite, cordon caché à l'intérieur de la taille, poches dans la couture. Seulement un petit SANS ton sur ton sur la cuisse. Fabriqué à la commande : livraison en 2 à 6 semaines.",
+    texte_en: "280 g fleece (80% cotton), straight leg, drawcord hidden inside the waistband, seam pockets. Just a tiny tone-on-tone SANS on the thigh. Made to order: delivery in 2 to 6 weeks.",
+    couleurs: ["Noir", "Gris"], tailles: ["M", "L", "XL", "XXL"] },
+  { id: "pantalon", pre: "pt", nom: "Pantalon à pinces", nom_en: "Pleated trousers", prix: 39, url: "https://payhip.com/b/5UWQi",
+    texte: "Pantalon habillé à pinces, jambe droite, passants de ceinture, poches italiennes. Tissu fluide légèrement extensible. Sans aucune marque.",
+    texte_en: "Pleated dress trousers, straight leg, belt loops, slanted pockets. Fluid fabric with a little stretch. No branding.",
+    couleurs: ["Noir", "Gris", "Blanc"], tailles: ["S", "M", "L", "XL", "XXL"], vues: 1 },
 ];
-const photos = (a, c) => [`img/${a.pre}_${SLUG(c)}_0.jpg`, `img/${a.pre}_${SLUG(c)}_1.jpg`, `img/${a.pre}_tailles.jpg`];
+const photos = (a, c) => [`img/${a.pre}_${SLUG(c)}_0.jpg`, ...(a.vues === 1 ? [] : [`img/${a.pre}_${SLUG(c)}_1.jpg`]), `img/${a.pre}_tailles.jpg`];
 
 let langue = localStorage.getItem("langue") || ((navigator.language || "fr").startsWith("fr") ? "fr" : "en");
 const grille = document.getElementById("collection");
@@ -191,10 +191,10 @@ function afficher() {
     const bouton = carte.querySelector(".acheter");
     const grande = carte.querySelector(".grande"), vign = carte.querySelector(".vignettes");
     const montrer = () => {
-      const ps = photos(a, choix.couleur);
+      const ps = photos(a, choix.couleur), L = a.vues === 1 ? [0, 2] : [0, 1, 2];
       grande.src = ps[vue];
-      grande.alt = `${nom} — ${coul(choix.couleur)} — ${[en ? "front" : "face", en ? "back" : "dos", en ? "size chart" : "tailles"][vue]}`;
-      vign.innerHTML = ps.map((u, k) => `<button type="button" class="${k === vue ? "actif" : ""}" aria-label="${[en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Size chart" : "Tailles"][k]}"><img src="${u}" alt=""><span>${[en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Sizes" : "Tailles"][k]}</span></button>`).join("");
+      grande.alt = `${nom} — ${coul(choix.couleur)} — ${[en ? "front" : "face", en ? "back" : "dos", en ? "size chart" : "tailles"][L[vue]]}`;
+      vign.innerHTML = ps.map((u, k) => `<button type="button" class="${k === vue ? "actif" : ""}" aria-label="${[en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Size chart" : "Tailles"][L[k]]}"><img src="${u}" alt=""><span>${[en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Sizes" : "Tailles"][L[k]]}</span></button>`).join("");
       vign.querySelectorAll("button").forEach((v, k) => v.onclick = () => { vue = k; montrer(); });
     };
     grande.onclick = () => ouvrirZoom(photos(a, choix.couleur), vue);
