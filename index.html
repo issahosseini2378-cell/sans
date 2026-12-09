@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SANS Basiques — Vêtements sans marque</title>
-<meta name="description" content="T-shirts, sweats et pantalons unis, ajustés, de bonne qualité. Aucun logo, aucune marque. Juste le vêtement.">
+<meta name="description" content="T-shirts, hoodies, joggings et pantalons unis en noir, blanc et gris. Aucun logo, aucune marque. Livraison gratuite au Canada et aux États-Unis.">
+<meta property="og:title" content="SANS Basiques — Vêtements sans marque">
+<meta property="og:description" content="Pas de logo. Pas de marque. Juste le vêtement.">
+<meta property="og:image" content="img/hd_noir_0.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23111%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E">
 <style>
   :root { --noir: #111; --gris: #6b6b6b; --fond: #f4f4f2; --ligne: #ddd; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,90 +21,143 @@
   .hero p { margin-top: 22px; font-size: 19px; color: var(--gris); max-width: 560px; }
   .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; padding: 0 6vw 10vh; }
   .carte { background: #fff; border: 1px solid var(--ligne); display: flex; flex-direction: column; }
-  .carte img.grande { width: 100%; aspect-ratio: 1; object-fit: cover; background: #e9e9e6; display: block; }
-  .vignettes { display: flex; gap: 6px; overflow-x: auto; padding: 8px 20px 0; }
-  .vignettes img { width: 54px; height: 54px; object-fit: cover; border: 1px solid var(--ligne); cursor: pointer; flex: none; background: #e9e9e6; }
-  .vignettes img.actif { border: 2px solid var(--noir); }
+  .carte img.grande { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #f2f2f0; display: block; cursor: zoom-in; }
+  .vignettes { display: flex; gap: 8px; padding: 10px 20px 0; }
+  .vignettes button { border: 1px solid var(--ligne); background: #f2f2f0; padding: 0; cursor: pointer; width: 64px; flex: none; font: inherit; }
+  .vignettes img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .vignettes span { display: block; font-size: 11px; color: var(--gris); padding: 2px 0; }
+  .vignettes button.actif { border: 2px solid var(--noir); }
   .infos { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
   .infos h2 { font-size: 19px; font-weight: 700; }
   .infos p { font-size: 14px; color: var(--gris); }
   .prix { font-size: 22px; font-weight: 800; }
+  .prix small { font-size: 13px; font-weight: 400; color: var(--gris); }
+  .libelle { font-size: 13px; color: var(--gris); margin-bottom: -6px; }
+  .libelle b { color: var(--noir); font-weight: 600; }
+  .note { font-size: 12px !important; text-align: center; margin-top: -4px; }
   .choix { display: flex; gap: 6px; flex-wrap: wrap; }
-  .choix button { border: 1px solid var(--noir); background: #fff; padding: 7px 12px; font-size: 13px; cursor: pointer; min-width: 42px; }
+  .choix button { border: 1px solid var(--noir); background: #fff; color: var(--noir); padding: 7px 12px; font-size: 13px; cursor: pointer; min-width: 44px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  .choix button i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid #999; display: inline-block; }
   .choix button.actif { background: var(--noir); color: #fff; }
   .acheter { margin-top: auto; display: block; text-align: center; background: var(--noir); color: #fff; padding: 14px; text-decoration: none; font-weight: 700; letter-spacing: .05em; border: 0; cursor: pointer; font-size: 15px; }
   .acheter[aria-disabled="true"] { background: #999; cursor: default; }
   .promesse { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding: 8vh 6vw; border-top: 1px solid var(--ligne); }
   .promesse h3 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
   .promesse p { color: var(--gris); font-size: 15px; }
+  .faq { padding: 8vh 6vw; border-top: 1px solid var(--ligne); max-width: 900px; }
+  .faq h2 { font-size: 26px; margin-bottom: 18px; }
+  .faq details { border-bottom: 1px solid var(--ligne); padding: 14px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+  .faq details p { color: var(--gris); font-size: 15px; margin-top: 8px; }
+  .faq a { color: var(--noir); }
+  #zoom { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 10; display: flex; align-items: center; justify-content: center; }
+  #zoom[hidden] { display: none; }
+  #zoom img { max-width: 92vw; max-height: 90vh; background: #f2f2f0; }
+  #zoom button { position: absolute; background: none; border: 0; color: #fff; font-size: 42px; cursor: pointer; padding: 10px 18px; }
+  #zoom .fermer { top: 10px; right: 14px; font-size: 34px; }
+  #zoom .prec { left: 8px; } #zoom .suiv { right: 8px; }
   footer { padding: 30px 6vw; border-top: 1px solid var(--ligne); font-size: 13px; color: var(--gris); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 </style>
 </head>
 <body>
-<header><span class="logo">SANS Basiques</span><span><a href="#collection" data-t="nav">Collection</a> &nbsp; <a href="#" id="langue">EN</a></span></header>
+<header><span class="logo">SANS Basiques</span><span><a href="#collection" data-t="nav">Collection</a> &nbsp; <a href="#faq" data-t="navfaq">FAQ</a> &nbsp; <a href="#" id="langue">EN</a></span></header>
 
 <section class="hero">
   <h1 data-t="h1">Pas de logo.<br>Pas de marque.<br>Juste le vêtement.</h1>
-  <p data-t="sous">Des basiques unis, ajustés, de bonne qualité. Tu paies le tissu et la coupe, pas un nom écrit sur ta poitrine.</p>
+  <p data-t="sous">Des basiques unis en noir, blanc et gris, en coton épais. Tu paies le tissu et la coupe, pas un nom écrit sur ta poitrine.</p>
 </section>
 
 <section class="grille" id="collection"></section>
 
 <section class="promesse">
   <div><h3 data-t="p1t">Aucune marque</h3><p data-t="p1">Rien d'imprimé, rien de brodé, aucune étiquette visible.</p></div>
-  <div><h3 data-t="p2t">Coupe ajustée</h3><p data-t="p2">Près du corps sans serrer. Guide des tailles sur chaque article.</p></div>
-  <div><h3 data-t="p3t">Livraison gratuite</h3><p data-t="p3">Gratuite aux États-Unis sur tout. Au Canada : gratuite sur le t-shirt épais, le hoodie et le pantalon, 10 $ sur le t-shirt ajusté.</p></div>
+  <div><h3 data-t="p2t">Trois couleurs</h3><p data-t="p2">Noir, blanc, gris. Tout va avec tout. Tableau des tailles sur chaque article.</p></div>
+  <div><h3 data-t="p3t">Livraison gratuite</h3><p data-t="p3">Gratuite sur tout, au Canada et aux États-Unis. Numéro de suivi envoyé par courriel.</p></div>
   <div><h3 data-t="p4t">Paiement sécurisé</h3><p data-t="p4">Le paiement passe par Payhip (carte, PayPal).</p></div>
 </section>
+
+<section class="faq" id="faq">
+  <h2 data-t="faqt">Questions fréquentes</h2>
+  <details><summary data-t="q1">Combien coûte la livraison et combien de temps ça prend ?</summary><p data-t="r1">La livraison est gratuite au Canada et aux États-Unis. Ta commande part en 1 à 3 jours ouvrables et arrive en 7 à 15 jours ouvrables. Tu reçois le numéro de suivi par courriel.</p></details>
+  <details><summary data-t="q2">Comment choisir ma taille ?</summary><p data-t="r2">Chaque article a son tableau des tailles (3e photo). Mesure un vêtement que tu aimes bien à plat et compare. Entre deux tailles, prends la plus grande.</p></details>
+  <details><summary data-t="q3">Et si mon article arrive abîmé ou ce n'est pas le bon ?</summary><p data-t="r3">Écris-nous dans les 30 jours après la réception avec une photo : on t'en renvoie un neuf ou on te rembourse, sans frais pour toi.</p></details>
+  <details><summary data-t="q4">Il y a vraiment aucun logo ?</summary><p data-t="r4">Aucun. Rien d'imprimé, rien de brodé, aucune marque à l'extérieur du vêtement.</p></details>
+  <details><summary data-t="q5">Comment je paie ?</summary><p data-t="r5">Le paiement se fait sur Payhip, une plateforme de paiement sécurisée : carte de crédit, carte de débit ou PayPal. On ne voit jamais tes informations de carte.</p></details>
+  <details><summary data-t="q6">Comment vous contacter ?</summary><p data-t="r6">Réponds simplement au courriel de confirmation de ta commande, on te répond en moins de 48 h.</p></details>
+</section>
+
+<div id="zoom" hidden><button class="fermer" aria-label="Fermer">×</button><button class="prec" aria-label="Précédente">‹</button><img alt=""><button class="suiv" aria-label="Suivante">›</button></div>
 
 <footer><span data-t="f1">SANS Basiques — vêtements sans marque</span><span data-t="f2">Questions : réponds au courriel de confirmation de ta commande.</span></footer>
 
 <script>
 // Langue : français par défaut, anglais si le navigateur n'est pas en français (bouton FR/EN pour changer).
 const T = {
-  en: { nav: "Shop", h1: "No logo.<br>No brand.<br>Just the clothes.",
-    sous: "Plain, well-fitted, quality basics. You pay for the fabric and the cut, not a name on your chest.",
+  en: { nav: "Shop", navfaq: "FAQ", h1: "No logo.<br>No brand.<br>Just the clothes.",
+    sous: "Plain basics in black, white and grey, in heavy cotton. You pay for the fabric and the cut, not a name on your chest.",
     p1t: "No branding", p1: "Nothing printed, nothing embroidered, no visible label.",
-    p2t: "Fitted cut", p2: "Close to the body without being tight. Size guide on every item.",
-    p3t: "Free shipping", p3: "Free to the US on everything. Canada: free on the heavyweight tee, the hoodie and the pants, $10 on the fitted tee.",
+    p2t: "Three colors", p2: "Black, white, grey. Everything goes with everything. Size chart on every item.",
+    p3t: "Free shipping", p3: "Free on everything, to Canada and the US. Tracking number sent by email.",
     p4t: "Secure checkout", p4: "Payments go through Payhip (card, PayPal).",
+    faqt: "FAQ",
+    q1: "How much is shipping and how long does it take?", r1: "Shipping is free to Canada and the US. Your order ships within 1 to 3 business days and arrives in 7 to 15 business days. You get the tracking number by email.",
+    q2: "How do I pick my size?", r2: "Every item has its own size chart (3rd photo). Lay a piece you like flat, measure it and compare. Between two sizes, size up.",
+    q3: "What if my item arrives damaged or it's the wrong one?", r3: "Write to us within 30 days of delivery with a photo: we send you a new one or refund you, at no cost to you.",
+    q4: "Is there really no logo?", r4: "None. Nothing printed, nothing embroidered, no brand anywhere on the outside.",
+    q5: "How do I pay?", r5: "Checkout is on Payhip, a secure payment platform: credit card, debit card or PayPal. We never see your card details.",
+    q6: "How can I contact you?", r6: "Just reply to your order confirmation email, we answer within 48 hours.",
     f1: "SANS Basiques — unbranded clothing", f2: "Questions: reply to your order confirmation email." },
 };
 const FR = {};
 document.querySelectorAll("[data-t]").forEach(e => FR[e.dataset.t] = e.innerHTML);
 T.fr = FR;
-const SLUG = c => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ /g, "_");
-// Photos par couleur : toutes les vues de la couleur choisie, puis les vues communes.
-const PHOTOS = {  // même format partout : face, 2e vue, tableau des tailles
-  tshirt: c => [`img/ep_${SLUG(c)}_0.jpg`, `img/ep_${SLUG(c)}_1.jpg`, "img/ep_tailles.jpg"],
-  ajuste: c => [`img/aj_${SLUG(c)}_0.jpg`, `img/aj_${SLUG(c)}_1.jpg`, "img/aj_tailles.jpg"],
-  sweat: c => [`img/hd_${SLUG(c)}_0.jpg`, `img/hd_${SLUG(c)}_1.jpg`, "img/hd_tailles.jpg"],
-  pantalon: c => [`img/pt_${SLUG(c)}_0.jpg`, `img/pt_${SLUG(c)}_1.jpg`, "img/pt_tailles.jpg"],
-};
-const COULEURS_EN = { "Noir": "Black", "Blanc": "White", "Gris foncé": "Dark grey", "Gris clair": "Light grey", "Marine": "Navy", "Kaki": "Khaki", "Gris chiné": "Heather grey", "Gris": "Grey", "Beige": "Beige" };
+const SLUG = c => c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/ /g, "_");
+const COULEURS_EN = { "Noir": "Black", "Blanc": "White", "Gris": "Grey" };
+const TEINTE = { "Noir": "#111", "Blanc": "#fff", "Gris": "#b9b9b7" };
 
 // Un seul endroit à modifier : les articles, leurs prix et leur lien de paiement (vide = « Bientôt disponible »).
+// Photos : img/<pre>_<couleur>_0.jpg (face), _1.jpg (dos), puis img/<pre>_tailles.jpg.
 const ARTICLES = [
-  { id: "tshirt", nom: "T-shirt épais", nom_en: "Heavyweight tee", prix: 22, image: "img/ep_noir_0.jpg", url: "https://payhip.com/b/TxCWI",
-    texte: "Coton épais 230 g, coupe carrée, uni, sans aucun logo. Livraison gratuite. Pack de 3 : 55 $.",
-    texte_en: "Heavy 230 g cotton, boxy fit, plain, no logo at all. Free shipping. 3-pack: $55.",
-    couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
-  { id: "ajuste", nom: "T-shirt ajusté", nom_en: "Fitted tee", prix: 22, image: "img/aj_noir_0.jpg", url: "https://payhip.com/b/CMa6r",
-    texte: "Coupe ajustée près du corps, manches courtes qui tiennent le bras. Coton peigné doux (Next Level 3600), sans aucun logo. Pack de 3 : 55 $. Livraison gratuite aux É.-U.",
-    texte_en: "Close fit with short sleeves that hug the arms. Soft combed cotton (Next Level 3600), no logo at all. 3-pack: $55. Free US shipping.",
-    couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
-  { id: "sweat", nom: "Hoodie", nom_en: "Hoodie", prix: 45, image: "img/hd_noir_0.jpg", url: "https://payhip.com/b/3MbUn",
-    texte: "85 % coton, coupe ample à épaules tombantes, capuche épaisse, poche kangourou. Aucun logo. Livraison gratuite.",
-    texte_en: "85% cotton, relaxed drop-shoulder fit, thick hood, kangaroo pocket. No logo. Free shipping.",
-    couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Beige"], tailles: ["S", "M", "L", "XL"] },
-  { id: "pantalon", nom: "Pantalon habillé", nom_en: "Dress pants", prix: 39, image: "img/pt_noir_0.jpg", url: "https://payhip.com/b/5UWQi",
-    texte: "Coupe droite à pinces, pli devant, tissu un peu extensible. Va avec un costume comme avec un t-shirt. Sans aucune marque.",
-    texte_en: "Straight pleated fit, front crease, slightly stretchy fabric. Works with a suit or a tee. No branding.",
-    couleurs: ["Noir", "Marine", "Gris", "Beige"], tailles: ["S", "M", "L", "XL", "XXL"] },
+  { id: "tshirt", pre: "ep", nom: "T-shirt épais", nom_en: "Heavyweight tee", prix: 22, url: "https://payhip.com/b/TxCWI",
+    texte: "Coton épais 230 g, coupe carrée, col côtelé. Uni, sans aucun logo. Pack de 3 : 55 $.",
+    texte_en: "Heavy 230 g cotton, boxy fit, ribbed collar. Plain, no logo at all. 3-pack: $55.",
+    couleurs: ["Noir", "Blanc", "Gris"], tailles: ["S", "M", "L", "XL", "XXL"] },
+  { id: "hoodie", pre: "hd", nom: "Hoodie", nom_en: "Hoodie", prix: 45, url: "https://payhip.com/b/3MbUn",
+    texte: "85 % coton, molleton épais, coupe ample à épaules tombantes, poche kangourou. Aucun logo.",
+    texte_en: "85% cotton, heavy fleece, relaxed drop-shoulder fit, kangaroo pocket. No logo.",
+    couleurs: ["Noir", "Blanc", "Gris"], tailles: ["S", "M", "L", "XL"] },
+  { id: "jogging", pre: "jg", nom: "Jogging", nom_en: "Sweatpants", prix: 45, url: "https://payhip.com/b/Bfbw9",
+    texte: "Coton gaufré, jambe droite, taille élastique avec cordon, deux poches. Va avec le hoodie. Aucun logo.",
+    texte_en: "Waffle-knit cotton, straight leg, elastic drawstring waist, two pockets. Matches the hoodie. No logo.",
+    couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L", "XL", "XXL"] },
+  { id: "pantalon", pre: "pt", nom: "Pantalon droit", nom_en: "Straight trousers", prix: 49, url: "https://payhip.com/b/5UWQi",
+    texte: "Tissu fluide et lourd, jambe droite ample qui tombe sur la chaussure, passants de ceinture. Sans aucune marque.",
+    texte_en: "Heavy, fluid fabric, wide straight leg that stacks on the shoe, belt loops. No branding.",
+    couleurs: ["Noir"], tailles: ["S", "M", "L", "XL"] },
 ];
+const photos = (a, c) => [`img/${a.pre}_${SLUG(c)}_0.jpg`, `img/${a.pre}_${SLUG(c)}_1.jpg`, `img/${a.pre}_tailles.jpg`];
 
 let langue = localStorage.getItem("langue") || ((navigator.language || "fr").startsWith("fr") ? "fr" : "en");
 const grille = document.getElementById("collection");
+
+// Agrandissement d'une photo (clic sur la grande image)
+const zoom = document.getElementById("zoom"), zoomImg = zoom.querySelector("img");
+let zoomListe = [], zoomI = 0;
+const zoomVoir = i => { zoomI = (i + zoomListe.length) % zoomListe.length; zoomImg.src = zoomListe[zoomI]; };
+function ouvrirZoom(liste, i) { zoomListe = liste; zoomVoir(i); zoom.hidden = false; document.body.style.overflow = "hidden"; }
+function fermerZoom() { zoom.hidden = true; document.body.style.overflow = ""; }
+zoom.addEventListener("click", e => { if (e.target === zoom || e.target.classList.contains("fermer")) fermerZoom(); });
+zoom.querySelector(".prec").onclick = () => zoomVoir(zoomI - 1);
+zoom.querySelector(".suiv").onclick = () => zoomVoir(zoomI + 1);
+document.addEventListener("keydown", e => {
+  if (zoom.hidden) return;
+  if (e.key === "Escape") fermerZoom();
+  if (e.key === "ArrowLeft") zoomVoir(zoomI - 1);
+  if (e.key === "ArrowRight") zoomVoir(zoomI + 1);
+});
+
+// Toutes les photos sont chargées d'avance : changer de couleur est instantané
+ARTICLES.forEach(a => a.couleurs.forEach(c => photos(a, c).forEach(u => { const i = new Image(); i.src = u; })));
 
 function afficher() {
   const en = langue === "en";
@@ -112,36 +169,44 @@ function afficher() {
   for (const a of ARTICLES) {
     const nom = en ? a.nom_en : a.nom;
     const coul = c => en ? COULEURS_EN[c] || c : c;
-    const choix = { couleur: a.couleurs[0], taille: a.tailles[1] };
+    const choix = { couleur: a.couleurs[0], taille: a.tailles[Math.min(1, a.tailles.length - 1)] };
+    let vue = 0;
     const carte = document.createElement("article");
     carte.className = "carte";
+    carte.id = a.id;
     carte.innerHTML = `
-      <img class="grande" src="${a.image}" alt="${nom}">
+      <div class="photo"><img class="grande" alt="${nom}" width="1000" height="1000"></div>
       <div class="vignettes"></div>
       <div class="infos">
         <h2>${nom}</h2>
         <p>${en ? a.texte_en : a.texte}</p>
-        <span class="prix">${en ? "$" + a.prix : a.prix + " $"}</span>
-        <div class="choix" data-k="couleur">${a.couleurs.map(c => `<button data-v="${c}">${coul(c)}</button>`).join("")}</div>
-        <div class="choix" data-k="taille">${a.tailles.map(t => `<button data-v="${t}">${t}</button>`).join("")}</div>
-        <a class="acheter"></a>
+        <span class="prix">${en ? "$" + a.prix : a.prix + " $"} <small>${en ? "· free shipping" : "· livraison gratuite"}</small></span>
+        <div class="libelle">${en ? "Color" : "Couleur"} : <b class="nom-couleur"></b></div>
+        <div class="choix" data-k="couleur">${a.couleurs.map(c => `<button type="button" data-v="${c}" aria-label="${coul(c)}"><i style="background:${TEINTE[c]}"></i>${coul(c)}</button>`).join("")}</div>
+        <div class="libelle">${en ? "Size" : "Taille"}</div>
+        <div class="choix" data-k="taille">${a.tailles.map(t => `<button type="button" data-v="${t}">${t}</button>`).join("")}</div>
+        <a class="acheter" rel="noopener"></a>
+        <p class="note">${en ? "You confirm color and size again on the secure checkout page." : "Tu confirmes la couleur et la taille sur la page de paiement sécurisée."}</p>
       </div>`;
     const bouton = carte.querySelector(".acheter");
     const grande = carte.querySelector(".grande"), vign = carte.querySelector(".vignettes");
-    const photos = () => {
-      if (!PHOTOS[a.id]) { vign.remove(); return; }
-      const ps = PHOTOS[a.id](choix.couleur);
-      grande.src = ps[0];
-      vign.innerHTML = ps.map((u, k) => `<img src="${u}" alt="" loading="lazy" class="${k ? "" : "actif"}">`).join("");
-      vign.querySelectorAll("img").forEach(v => v.onclick = () => {
-        grande.src = v.src; vign.querySelectorAll("img").forEach(x => x.classList.toggle("actif", x === v));
-      });
+    const montrer = () => {
+      const ps = photos(a, choix.couleur);
+      grande.src = ps[vue];
+      grande.alt = `${nom} — ${coul(choix.couleur)} — ${[en ? "front" : "face", en ? "back" : "dos", en ? "size chart" : "tailles"][vue]}`;
+      vign.innerHTML = ps.map((u, k) => `<button type="button" class="${k === vue ? "actif" : ""}" aria-label="${[en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Size chart" : "Tailles"][k]}"><img src="${u}" alt=""><span>${[en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Sizes" : "Tailles"][k]}</span></button>`).join("");
+      vign.querySelectorAll("button").forEach((v, k) => v.onclick = () => { vue = k; montrer(); });
     };
+    grande.onclick = () => ouvrirZoom(photos(a, choix.couleur), vue);
     const maj = () => {
-      carte.querySelectorAll(".choix").forEach(g => g.querySelectorAll("button").forEach(b =>
-        b.classList.toggle("actif", b.dataset.v === choix[g.dataset.k])));
+      carte.querySelectorAll(".choix").forEach(g => g.querySelectorAll("button").forEach(b => {
+        const on = b.dataset.v === choix[g.dataset.k];
+        b.classList.toggle("actif", on); b.setAttribute("aria-pressed", on);
+      }));
+      carte.querySelector(".nom-couleur").textContent = coul(choix.couleur);
       if (a.url) {
         bouton.href = a.url;
+        bouton.removeAttribute("aria-disabled");
         bouton.textContent = `${en ? "Buy" : "Acheter"} — ${coul(choix.couleur)}, ${choix.taille}`;
       } else {
         bouton.removeAttribute("href");
@@ -150,9 +215,13 @@ function afficher() {
       }
     };
     carte.querySelectorAll(".choix").forEach(g => g.addEventListener("click", e => {
-      if (e.target.tagName === "BUTTON") { choix[g.dataset.k] = e.target.dataset.v; maj(); if (g.dataset.k === "couleur") photos(); }
+      const b = e.target.closest("button");
+      if (!b) return;
+      choix[g.dataset.k] = b.dataset.v;
+      if (g.dataset.k === "couleur") montrer();
+      maj();
     }));
-    maj(); photos();
+    maj(); montrer();
     grille.appendChild(carte);
   }
 }
