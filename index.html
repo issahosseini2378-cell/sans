@@ -49,7 +49,7 @@
 <section class="promesse">
   <div><h3 data-t="p1t">Aucune marque</h3><p data-t="p1">Rien d'imprimé, rien de brodé, aucune étiquette visible.</p></div>
   <div><h3 data-t="p2t">Coupe ajustée</h3><p data-t="p2">Près du corps sans serrer. Guide des tailles sur chaque article.</p></div>
-  <div><h3 data-t="p3t">Livraison gratuite</h3><p data-t="p3">Gratuite aux États-Unis sur tout. Au Canada : gratuite sur le t-shirt épais et le pantalon, 10 $ sur le reste.</p></div>
+  <div><h3 data-t="p3t">Livraison gratuite</h3><p data-t="p3">Gratuite aux États-Unis sur tout. Au Canada : gratuite sur le t-shirt épais, le hoodie et le pantalon, 10 $ sur le t-shirt ajusté.</p></div>
   <div><h3 data-t="p4t">Paiement sécurisé</h3><p data-t="p4">Le paiement passe par Payhip (carte, PayPal).</p></div>
 </section>
 
@@ -62,7 +62,7 @@ const T = {
     sous: "Plain, well-fitted, quality basics. You pay for the fabric and the cut, not a name on your chest.",
     p1t: "No branding", p1: "Nothing printed, nothing embroidered, no visible label.",
     p2t: "Fitted cut", p2: "Close to the body without being tight. Size guide on every item.",
-    p3t: "Free shipping", p3: "Free to the US on everything. Canada: free on the heavyweight tee and the pants, $10 on everything else.",
+    p3t: "Free shipping", p3: "Free to the US on everything. Canada: free on the heavyweight tee, the hoodie and the pants, $10 on the fitted tee.",
     p4t: "Secure checkout", p4: "Payments go through Payhip (card, PayPal).",
     f1: "SANS Basiques — unbranded clothing", f2: "Questions: reply to your order confirmation email." },
 };
@@ -71,11 +71,11 @@ document.querySelectorAll("[data-t]").forEach(e => FR[e.dataset.t] = e.innerHTML
 T.fr = FR;
 const SLUG = c => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ /g, "_");
 // Photos par couleur : toutes les vues de la couleur choisie, puis les vues communes.
-const PHOTOS = {
-  tshirt: c => [`img/ep_${SLUG(c)}_0.jpg`, "img/ep_tailles.jpg"],
-  sweat: c => [0, 1, 2, 3].map(k => `img/hd_${SLUG(c)}_${k}.jpg`).concat("img/hd_tailles.jpg"),
-  pantalon: c => ["Noir", "Marine", "Gris", "Beige"].includes(c) ? [`img/pt_${SLUG(c)}_0.jpg`, `img/pt_${SLUG(c)}_1.jpg`, "img/pt_tailles.jpg"] : [`img/pt_${SLUG(c)}_0.jpg`, "img/pt_tailles.jpg"],
-  ajuste: c => [0, 1, 2, 3].map(k => `img/aj_${SLUG(c)}_${k}.jpg`).concat("img/aj_tailles.jpg"),
+const PHOTOS = {  // même format partout : face, 2e vue, tableau des tailles
+  tshirt: c => [`img/ep_${SLUG(c)}_0.jpg`, `img/ep_${SLUG(c)}_1.jpg`, "img/ep_tailles.jpg"],
+  ajuste: c => [`img/aj_${SLUG(c)}_0.jpg`, `img/aj_${SLUG(c)}_1.jpg`, "img/aj_tailles.jpg"],
+  sweat: c => [`img/hd_${SLUG(c)}_0.jpg`, `img/hd_${SLUG(c)}_1.jpg`, "img/hd_tailles.jpg"],
+  pantalon: c => [`img/pt_${SLUG(c)}_0.jpg`, `img/pt_${SLUG(c)}_1.jpg`, "img/pt_tailles.jpg"],
 };
 const COULEURS_EN = { "Noir": "Black", "Blanc": "White", "Gris foncé": "Dark grey", "Gris clair": "Light grey", "Marine": "Navy", "Kaki": "Khaki", "Gris chiné": "Heather grey", "Gris": "Grey", "Beige": "Beige" };
 
@@ -85,18 +85,18 @@ const ARTICLES = [
     texte: "Coton épais 230 g, coupe carrée, uni, sans aucun logo. Livraison gratuite. Pack de 3 : 55 $.",
     texte_en: "Heavy 230 g cotton, boxy fit, plain, no logo at all. Free shipping. 3-pack: $55.",
     couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
-  { id: "ajuste", nom: "T-shirt ajusté", nom_en: "Fitted tee", prix: 19, image: "img/aj_noir_0.jpg", url: "https://payhip.com/b/CMa6r",
-    texte: "Coupe ajustée, coton doux filé, sans aucun logo. Pack de 3 : 49 $. Livraison gratuite aux É.-U.",
-    texte_en: "Fitted cut, soft ring-spun cotton, no logo at all. 3-pack: $49. Free US shipping.",
+  { id: "ajuste", nom: "T-shirt ajusté", nom_en: "Fitted tee", prix: 22, image: "img/aj_noir_0.jpg", url: "https://payhip.com/b/CMa6r",
+    texte: "Coupe ajustée près du corps, manches courtes qui tiennent le bras. Coton peigné doux (Next Level 3600), sans aucun logo. Pack de 3 : 55 $. Livraison gratuite aux É.-U.",
+    texte_en: "Close fit with short sleeves that hug the arms. Soft combed cotton (Next Level 3600), no logo at all. 3-pack: $55. Free US shipping.",
     couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
   { id: "sweat", nom: "Hoodie", nom_en: "Hoodie", prix: 45, image: "img/hd_noir_0.jpg", url: "https://payhip.com/b/3MbUn",
-    texte: "Molleton 80 % coton peigné, capuche doublée jersey, œillets en métal, poche kangourou. Aucun logo visible. Livraison gratuite aux É.-U.",
-    texte_en: "80% combed cotton fleece, jersey-lined hood, metal eyelets, kangaroo pocket. No visible logo. Free US shipping.",
-    couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Marine", "Kaki"], tailles: ["S", "M", "L", "XL", "XXL"] },
+    texte: "85 % coton, coupe ample à épaules tombantes, capuche épaisse, poche kangourou. Aucun logo. Livraison gratuite.",
+    texte_en: "85% cotton, relaxed drop-shoulder fit, thick hood, kangaroo pocket. No logo. Free shipping.",
+    couleurs: ["Noir", "Blanc", "Gris foncé", "Gris clair", "Beige"], tailles: ["S", "M", "L", "XL"] },
   { id: "pantalon", nom: "Pantalon habillé", nom_en: "Dress pants", prix: 39, image: "img/pt_noir_0.jpg", url: "https://payhip.com/b/5UWQi",
     texte: "Coupe droite à pinces, pli devant, tissu un peu extensible. Va avec un costume comme avec un t-shirt. Sans aucune marque.",
     texte_en: "Straight pleated fit, front crease, slightly stretchy fabric. Works with a suit or a tee. No branding.",
-    couleurs: ["Noir", "Marine", "Gris foncé", "Gris", "Beige"], tailles: ["S", "M", "L", "XL", "XXL"] },
+    couleurs: ["Noir", "Marine", "Gris", "Beige"], tailles: ["S", "M", "L", "XL", "XXL"] },
 ];
 
 let langue = localStorage.getItem("langue") || ((navigator.language || "fr").startsWith("fr") ? "fr" : "en");
